@@ -5,7 +5,7 @@
     <div class="publication-details">
       <h3>{% if paper.paper %}<a href="{{ paper.paper }}">{{ paper.title }}</a>{% elsif paper.arxiv %}<a href="{{ paper.arxiv }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
       <p class="publication-authors">{{ paper.authors }}</p>
-      <p class="publication-conference"><em>{{ paper.venue_full }}, {{ paper.year }}.</em>{% if paper.status %} <span class="paper-status">{{ paper.status }}</span>{% endif %}</p>
+      <p class="publication-conference">{% if paper.review_status %}<em>{{ paper.review_status }}.</em>{% else %}<em>{{ paper.venue_full }}, {{ paper.year }}.</em>{% if paper.status %} <span class="paper-status">{{ paper.status }}</span>{% endif %}{% endif %}</p>
       {% if paper.award %}
       <div class="award-line">
         <span class="award-badge"><span class="trophy" aria-hidden="true">🏆</span> {{ paper.award }}</span>
