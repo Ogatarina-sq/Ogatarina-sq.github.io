@@ -16,7 +16,7 @@
       {% if paper.acceptance %}<p class="acceptance">Acceptance: {{ paper.acceptance }}</p>{% endif %}
       {% if paper.paper or paper.artifact or paper.arxiv %}
       <div class="publication-links">
-        {% if paper.paper %}<a href="{{ paper.paper }}" aria-label="Read paper: {{ paper.title | escape }}">Paper <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if paper.paper %}<a href="{{ paper.paper }}" aria-label="Read paper: {{ paper.title | escape }}">{{ paper.paper_label | default: 'Paper' }} <span aria-hidden="true">↗</span></a>{% endif %}
         {% if paper.arxiv %}<a href="{{ paper.arxiv }}" aria-label="Read arXiv preprint: {{ paper.title | escape }}">arXiv <span aria-hidden="true">↗</span></a>{% endif %}
         {% if paper.artifact %}<a href="{{ paper.artifact }}" aria-label="Read artifact appendix: {{ paper.title | escape }}">Artifact <span aria-hidden="true">↗</span></a>{% endif %}
       </div>
